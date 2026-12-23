@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://belajarpas.vercel.app/sitemap.xml
+Sitemap: https://belajarpas-rho.vercel.app/sitemap.xml
