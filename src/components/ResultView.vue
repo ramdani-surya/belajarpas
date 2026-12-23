@@ -52,7 +52,7 @@ const isCombination = computed(
 <template>
   <section class="space-y-5">
     <div class="rounded-3xl bg-white border border-slate-200/80 shadow-sm p-6 sm:p-8">
-      <p class="text-sm font-medium text-slate-600">
+      <p class="text-sm font-medium text-slate-600 break-words">
         Halo, <span class="font-bold text-slate-900">{{ userName }}</span>! Ini hasil gaya belajar kamu
       </p>
 
@@ -115,7 +115,7 @@ const isCombination = computed(
       </h2>
       <div class="mt-4 space-y-4">
         <div v-for="row in scoreRows" :key="row.style">
-          <div class="flex items-center justify-between text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
             <span class="flex items-center gap-2 font-semibold text-slate-800">
               <span class="h-2.5 w-2.5 rounded-full" :class="row.dotClass" aria-hidden="true" />
               {{ row.title }}

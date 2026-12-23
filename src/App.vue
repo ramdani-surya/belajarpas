@@ -42,12 +42,13 @@ watch([step, currentQuestionIndex], () => {
 })
 
 function startQuiz() {
+  if (step.value !== 'intro') return
   step.value = 'quiz'
   currentQuestionIndex.value = 0
 }
 
 function selectAnswer(style: LearningStyle) {
-  if (!currentQuestion.value) return
+  if (step.value !== 'quiz' || !currentQuestion.value) return
   answers.value = {
     ...answers.value,
     [currentQuestion.value.id]: style,
@@ -55,13 +56,18 @@ function selectAnswer(style: LearningStyle) {
 }
 
 function goPrevQuestion() {
+  if (step.value !== 'quiz') return
   if (currentQuestionIndex.value > 0) {
     currentQuestionIndex.value -= 1
   }
 }
 
 function goNextQuestion() {
-  if (!currentQuestion.value || !answers.value[currentQuestion.value.id]) {
+  if (
+    step.value !== 'quiz' ||
+    !currentQuestion.value ||
+    !answers.value[currentQuestion.value.id]
+  ) {
     return
   }
 
@@ -78,6 +84,7 @@ function goNextQuestion() {
 }
 
 function backToQuizLastQuestion() {
+  if (step.value !== 'form') return
   currentQuestionIndex.value = QUIZ_QUESTIONS.length - 1
   step.value = 'quiz'
 }
@@ -90,6 +97,7 @@ function clearLeadError(field: keyof LeadFormInput) {
 }
 
 function handleFormSubmit() {
+  if (step.value !== 'form') return
   const validation = validateLeadForm(leadInput.value)
 
   if (!validation.isValid) {
@@ -129,7 +137,7 @@ function restartQuiz() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-gradient-to-b from-indigo-50 via-white to-sky-50 text-slate-900">
+  <div class="min-h-screen overflow-x-clip bg-gradient-to-b from-indigo-50 via-white to-sky-50 text-slate-900">
     <div class="mx-auto max-w-xl px-4 py-6 sm:px-6 sm:py-10">
       <header class="mb-6 flex items-center justify-between">
         <button
